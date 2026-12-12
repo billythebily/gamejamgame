@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://rrbqqe1d2yxr"]
+
+[ext_resource type="Script" uid="uid://db1af1nrtn3cb" path="res://Scripts/hit_stop_handler.gd" id="1_t7v6v"]
+
+[node name="HitStopHandler" type="Node"]
+script = ExtResource("1_t7v6v")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,295 @@
+[gd_scene load_steps=22 format=3 uid="uid://cltpdsbfbycsc"]
+
+[ext_resource type="Texture2D" uid="uid://c2872udvr3c5f" path="res://Sprites/DeathScreen.png" id="1_4pnsc"]
+[ext_resource type="Script" uid="uid://cu28sy1r7d7ay" path="res://Scripts/death_screen.gd" id="1_gb262"]
+[ext_resource type="Shader" uid="uid://rksmgtf4skon" path="res://Shaders/TextWiggle.gdshader" id="3_1d6nr"]
+[ext_resource type="AudioStream" uid="uid://d0dvanf3ysxg7" path="res://SFX/deathscreen.ogg" id="4_n2kst"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjc13"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(1150, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb262"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(0, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1d6nr"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(230, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2kst"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(460, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phjal"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(690, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udgme"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(920, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcigx"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(1380, 0, 230, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxuc8"]
+atlas = ExtResource("1_4pnsc")
+region = Rect2(1610, 0, 230, 130)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1d6nr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb262")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1d6nr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2kst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phjal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udgme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcigx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxuc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjc13")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n2kst"]
+shader = ExtResource("3_1d6nr")
+shader_parameter/jiggle = 2.0
+shader_parameter/speed = 12.0
+
+[sub_resource type="Animation" id="Animation_gb262"]
+resource_name = "Flash"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
+
+[sub_resource type="Animation" id="Animation_udgme"]
+resource_name = "FlashStart"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1d6nr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n2kst"]
+_data = {
+&"Flash": SubResource("Animation_gb262"),
+&"FlashStart": SubResource("Animation_udgme"),
+&"RESET": SubResource("Animation_1d6nr")
+}
+
+[sub_resource type="Animation" id="Animation_phjal"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:flip_v")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_n2kst"]
+resource_name = "Statuc"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.06, 0.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:flip_v")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.06, 0.08, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_udgme"]
+_data = {
+&"RESET": SubResource("Animation_phjal"),
+&"Statuc": SubResource("Animation_n2kst")
+}
+
+[node name="Ded" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gb262")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(574, 324)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_1d6nr")
+autoplay = "default"
+flip_h = true
+flip_v = true
+
+[node name="Time" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Button" type="Button" parent="."]
+material = SubResource("ShaderMaterial_n2kst")
+layout_direction = 1
+layout_mode = 1
+offset_left = 430.0
+offset_top = 475.0
+offset_right = 721.0
+offset_bottom = 586.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 70
+text = "RETRY?"
+
+[node name="Flash" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_n2kst")
+}
+autoplay = "FlashStart"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 20000.0
+offset_bottom = 2000.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_udgme")
+}
+autoplay = "Statuc"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_n2kst")
+autoplay = true
+
+[connection signal="timeout" from="Time" to="." method="_on_time_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="animation_finished" from="Flash" to="." method="_on_flash_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

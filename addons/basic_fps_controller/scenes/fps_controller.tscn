@@ -1,0 +1,947 @@
+[gd_scene load_steps=75 format=3 uid="uid://c66avr6vuxl0s"]
+
+[ext_resource type="Script" uid="uid://br7ggmtwvpxos" path="res://addons/basic_fps_controller/scripts/fps_controller.gd" id="1_0715h"]
+[ext_resource type="Script" uid="uid://dt8pjnmony0l3" path="res://Scripts/camera_3d.gd" id="2_1mpok"]
+[ext_resource type="Texture2D" uid="uid://b10sn7pby84vi" path="res://Sprites/Cursor.png" id="2_0715h"]
+[ext_resource type="Texture2D" uid="uid://upslym0brnpa" path="res://Sprites/Hands.png" id="2_lls77"]
+[ext_resource type="AudioStream" uid="uid://d2mnbx3bfydqc" path="res://SFX/swing.ogg" id="2_rhfup"]
+[ext_resource type="Shader" uid="uid://e5f3setoyaoj" path="res://Shaders/MainShader.gdshader" id="3_53ic5"]
+[ext_resource type="AudioStream" uid="uid://byycinh1tsqrb" path="res://SFX/punch.ogg" id="3_wuqxc"]
+[ext_resource type="Texture2D" uid="uid://cbfm5dgsoak78" path="res://Sprites/leg.png" id="4_2ikq3"]
+[ext_resource type="AudioStream" uid="uid://cdj6cwb2yjuma" path="res://SFX/DashReal.mp3" id="4_3cln4"]
+[ext_resource type="Script" uid="uid://bginomg3q2rc7" path="res://Scripts/hitbox.gd" id="4_rk5sx"]
+[ext_resource type="Shader" uid="uid://dni4svom5apeu" path="res://Shaders/Impact.gdshader" id="7_72xgd"]
+[ext_resource type="Shader" uid="uid://rksmgtf4skon" path="res://Shaders/TextWiggle.gdshader" id="9_h822t"]
+[ext_resource type="FontFile" uid="uid://2jj1qq51hg88" path="res://Fonts/m6x11.otf" id="12_evgcg"]
+[ext_resource type="Texture2D" uid="uid://bkojpv56681ea" path="res://Sprites/C4.png" id="12_ki4qg"]
+[ext_resource type="Texture2D" uid="uid://d22ahrbcxox32" path="res://Sprites/1.png" id="12_nrfap"]
+[ext_resource type="AudioStream" uid="uid://boe57mucqan0l" path="res://SFX/Tick.mp3" id="13_ki4qg"]
+[ext_resource type="Texture2D" uid="uid://c2872udvr3c5f" path="res://Sprites/DeathScreen.png" id="14_nrfap"]
+[ext_resource type="Shader" uid="uid://cgm8qqndwhp4l" path="res://Shaders/WiggleDistort.gdshader" id="14_wrtev"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wuqxc"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("2_rhfup")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3cln4"]
+resource_local_to_scene = true
+random_pitch = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("3_wuqxc")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v6ikn"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("4_3cln4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oul6g"]
+albedo_color = Color(0, 0.35686275, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
+material = SubResource("StandardMaterial3D_oul6g")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oul6g"]
+radius = 0.7
+height = 2.4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53ic5"]
+atlas = ExtResource("2_lls77")
+region = Rect2(0, 0, 230, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rk5sx"]
+atlas = ExtResource("2_lls77")
+region = Rect2(230, 0, 230, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mpok"]
+atlas = ExtResource("2_lls77")
+region = Rect2(460, 0, 230, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72xgd"]
+atlas = ExtResource("2_lls77")
+region = Rect2(690, 0, 230, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lls77"]
+atlas = ExtResource("2_lls77")
+region = Rect2(0, 0, 230, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bt2j1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53ic5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk5sx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mpok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72xgd")
+}],
+"loop": false,
+"name": &"Punch",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lls77")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cqjr"]
+atlas = ExtResource("4_2ikq3")
+region = Rect2(0, 0, 230, 130)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h822t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cqjr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="QuadMesh" id="QuadMesh_lls77"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rk5sx"]
+render_priority = -1
+shader = ExtResource("3_53ic5")
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/edge_threshold = 0.01
+shader_parameter/maincolor = Color(1, 1, 0, 1)
+shader_parameter/noise_frequency = 10.0
+shader_parameter/noise_offset_intensity = 0.002
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_53ic5"]
+size = Vector3(1.5375366, 2.1845703, 3.291504)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bt2j1"]
+shader = ExtResource("7_72xgd")
+shader_parameter/strength = 0.08
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.650000030875
+shader_parameter/aberration = 0.425
+shader_parameter/width = 0.04
+shader_parameter/feather = 0.135
+
+[sub_resource type="Animation" id="Animation_6cqjr"]
+resource_name = "Drugs"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/radius")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.650000030875, 0.6000000285]
+}
+
+[sub_resource type="Animation" id="Animation_nrfap"]
+resource_name = "Flash"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h822t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.650000030875]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flash:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_evgcg"]
+_data = {
+&"Drugs": SubResource("Animation_6cqjr"),
+&"Flash": SubResource("Animation_nrfap"),
+&"RESET": SubResource("Animation_h822t")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_evgcg"]
+shader = ExtResource("9_h822t")
+shader_parameter/jiggle = 2.0
+shader_parameter/speed = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h822t"]
+shader = ExtResource("9_h822t")
+shader_parameter/jiggle = 3.0
+shader_parameter/speed = 12.0
+
+[sub_resource type="Animation" id="Animation_wuqxc"]
+resource_name = "Howler"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HowlerWarning:visible_ratio")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_3cln4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HowlerWarning:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3cln4"]
+_data = {
+&"Howler": SubResource("Animation_wuqxc"),
+&"RESET": SubResource("Animation_3cln4")
+}
+
+[sub_resource type="Animation" id="Animation_v6ikn"]
+resource_name = "Owy"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0), Color(1, 0, 0, 0.69411767), Color(1, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mjg48"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mjg48"]
+_data = {
+&"Owy": SubResource("Animation_v6ikn"),
+&"RESET": SubResource("Animation_mjg48")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrfap"]
+atlas = ExtResource("12_ki4qg")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ki4qg"]
+atlas = ExtResource("12_ki4qg")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrtev"]
+atlas = ExtResource("12_ki4qg")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3cln4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrfap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ki4qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrtev")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ki4qg"]
+streams_count = 1
+stream_0/stream = ExtResource("13_ki4qg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ki4qg"]
+shader = ExtResource("14_wrtev")
+shader_parameter/shake = 0.015
+shader_parameter/noiseQuality = 250.0
+shader_parameter/noiseIntensity = 0.05000000074506
+shader_parameter/offsetIntensity = 0.05
+shader_parameter/colorOffsetIntensity = 1.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhfup"]
+atlas = ExtResource("14_nrfap")
+region = Rect2(1150, 0, 230, 130)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wuqxc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhfup")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_8dn6v"]
+resource_name = "Insanity"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Distortion/AnimatedSprite2D:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22, 0.33, 0.46, 0.57, 0.75, 0.96, 1.089422, 1.209422, 1.309422, 1.419422, 1.549422, 1.6594219, 1.839422, 2.049422, 2.1535087, 2.2735085, 2.3735087, 2.4835086, 2.6135087, 2.7235086, 2.9035087, 3.1135087, 3.3316045, 3.4516044, 3.5516045, 3.6616044, 3.7916045, 3.9016044, 4.0816045, 4.2916045, 4.4336944, 4.5536942, 4.653694, 4.7636943, 4.8936944, 5.0036945),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(744.99994, 306.99997), Vector2(120, 307), Vector2(219.00012, 307), Vector2(1400, 307), Vector2(841.00006, 307.00003), Vector2(1265, -90), Vector2(1000, -12), Vector2(-33.999878, 266.00003), Vector2(744.99994, 306.99997), Vector2(120, 307), Vector2(219.00012, 307), Vector2(1400, 307), Vector2(841.00006, 307.00003), Vector2(1265, -90), Vector2(1000, -12), Vector2(-33.999878, 266.00003), Vector2(744.99994, 306.99997), Vector2(120, 307), Vector2(219.00012, 307), Vector2(1400, 307), Vector2(841.00006, 307.00003), Vector2(1265, -90), Vector2(1000, -12), Vector2(-33.999878, 266.00003), Vector2(744.99994, 306.99997), Vector2(120, 307), Vector2(219.00012, 307), Vector2(1400, 307), Vector2(841.00006, 307.00003), Vector2(1265, -90), Vector2(1000, -12), Vector2(-33.999878, 266.00003), Vector2(744.99994, 306.99997), Vector2(120, 307), Vector2(219.00012, 307), Vector2(1400, 307), Vector2(841.00006, 307.00003), Vector2(1265, -90)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Distortion:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Distortion/AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.3372549), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ij0pd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Distortion/AnimatedSprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(744.99994, 306.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Distortion:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Distortion/AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ij0pd"]
+_data = {
+&"Insanity": SubResource("Animation_8dn6v"),
+&"RESET": SubResource("Animation_ij0pd")
+}
+
+[sub_resource type="Animation" id="Animation_rk5sx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_53ic5"]
+resource_name = "Walk"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.036, 0, 0), Vector3(0, 0.04, 0), Vector3(-0.036, 0, 0), Vector3(0, 0.04, 0), Vector3(0.036, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rk5sx"]
+_data = {
+&"RESET": SubResource("Animation_rk5sx"),
+&"Walk": SubResource("Animation_53ic5")
+}
+
+[sub_resource type="Animation" id="Animation_1mpok"]
+resource_name = "Impact"
+length = 0.1645
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Shader:surface_material_override/0:shader_parameter/edge_color")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03898774, 0.076455556, 0.11408929, 0.1645),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Shader:surface_material_override/0:shader_parameter/maincolor")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03898774, 0.076455556, 0.11408929, 0.16450316),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_72xgd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Shader:surface_material_override/0:shader_parameter/edge_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Shader:surface_material_override/0:shader_parameter/maincolor")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_72xgd"]
+_data = {
+&"Impact": SubResource("Animation_1mpok"),
+&"RESET": SubResource("Animation_72xgd")
+}
+
+[sub_resource type="Animation" id="Animation_2ikq3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [70.0]
+}
+
+[sub_resource type="Animation" id="Animation_bt2j1"]
+resource_name = "dash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:fov")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [70.0, 90.0, 70.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ikq3"]
+_data = {
+&"RESET": SubResource("Animation_2ikq3"),
+&"dash": SubResource("Animation_bt2j1")
+}
+
+[sub_resource type="Animation" id="Animation_ki4qg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Leg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.4105167, -0.78315073)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Leg:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_evgcg"]
+resource_name = "kick"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Leg:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.411, -0.5), Vector3(0, -0.566, -1), Vector3(0, -1.411, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Leg:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.8333424), Vector3(0, 0, 0), Vector3(0, 0, -0.43284166)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nrfap"]
+_data = {
+&"RESET": SubResource("Animation_ki4qg"),
+&"kick": SubResource("Animation_evgcg")
+}
+
+[sub_resource type="Animation" id="Animation_wrtev"]
+resource_name = "Aiir"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Hands:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.78315073), Vector3(0, 0.28047347, -0.78315073)]
+}
+
+[sub_resource type="Animation" id="Animation_rhfup"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Hands:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -0.78315073)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rhfup"]
+_data = {
+&"Air": SubResource("Animation_wrtev"),
+&"RESET": SubResource("Animation_rhfup")
+}
+
+[node name="FPSController" type="CharacterBody3D" groups=["player"]]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_0715h")
+walk_speed = 20.0
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Swing" type="AudioStreamPlayer" parent="Audio"]
+stream = SubResource("AudioStreamRandomizer_wuqxc")
+
+[node name="Punch" type="AudioStreamPlayer" parent="Audio"]
+stream = SubResource("AudioStreamRandomizer_3cln4")
+
+[node name="dash" type="AudioStreamPlayer" parent="Audio"]
+stream = SubResource("AudioStreamRandomizer_v6ikn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_kqu6x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_oul6g")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+unique_name_in_owner = true
+fov = 70.0
+script = ExtResource("2_1mpok")
+
+[node name="duration" type="Timer" parent="Head/Camera3D"]
+one_shot = true
+
+[node name="Hands" type="AnimatedSprite3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.78315073)
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_bt2j1")
+animation = &"Punch"
+
+[node name="Leg" type="AnimatedSprite3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4105167, -0.78315073)
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_h822t")
+
+[node name="Shader" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9415932)
+mesh = SubResource("QuadMesh_lls77")
+surface_material_override/0 = SubResource("ShaderMaterial_rk5sx")
+
+[node name="Hitbox" type="Area3D" parent="Head"]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("4_rk5sx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.592, -1.146)
+shape = SubResource("BoxShape3D_53ic5")
+disabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairTexture" type="TextureRect" parent="CanvasLayer/Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0715h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoLabel" type="RichTextLabel" parent="CanvasLayer/Crosshair"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 276.0
+offset_bottom = 307.0
+theme_override_font_sizes/normal_font_size = 23
+fit_content = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_bt2j1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_evgcg")
+}
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_evgcg")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 40.0
+offset_right = 48.0
+offset_bottom = 119.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("12_evgcg")
+theme_override_font_sizes/font_size = 60
+text = "5.0"
+horizontal_alignment = 1
+
+[node name="Numbers" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 23.0
+offset_right = 128.0
+offset_bottom = 279.0
+grow_horizontal = 2
+texture = ExtResource("12_nrfap")
+
+[node name="Flash" type="ColorRect" parent="CanvasLayer"]
+z_index = 12
+offset_left = -121.0
+offset_top = -90.0
+offset_right = 1343.0
+offset_bottom = 810.0
+mouse_filter = 1
+
+[node name="HowlerWarning" type="Label" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_h822t")
+anchors_preset = -1
+anchor_left = 0.30900002
+anchor_top = 0.716
+anchor_right = 0.30900002
+anchor_bottom = 0.716
+offset_left = -322.96802
+offset_top = -158.96802
+offset_right = 393.03198
+offset_bottom = -84.96802
+grow_horizontal = 2
+rotation = 0.35480666
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("12_evgcg")
+theme_override_font_sizes/font_size = 60
+text = "!HOWLER WARNING!"
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Text" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_3cln4")
+}
+
+[node name="Owy" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_mjg48")
+}
+
+[node name="RoomCount" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.10300001
+anchor_top = 0.109000005
+anchor_right = 0.10300001
+anchor_bottom = 0.109000005
+offset_left = -67.656006
+offset_top = -10.632004
+offset_right = 59.343994
+offset_bottom = 39.367996
+rotation = -0.22048412
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("12_evgcg")
+theme_override_font_sizes/font_size = 40
+text = "Room: "
+
+[node name="C4" type="AnimatedSprite2D" parent="CanvasLayer"]
+z_index = -1
+position = Vector2(553, 68)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_3cln4")
+autoplay = "default"
+frame_progress = 0.39137974
+
+[node name="Count" type="Timer" parent="CanvasLayer"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer"]
+stream = SubResource("AudioStreamRandomizer_ki4qg")
+
+[node name="Distortion" type="ColorRect" parent="CanvasLayer"]
+visible = false
+material = SubResource("ShaderMaterial_ki4qg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Distortion"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(744.99994, 306.99997)
+scale = Vector2(14, 14)
+sprite_frames = SubResource("SpriteFrames_wuqxc")
+
+[node name="PassiveInsanity" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_ij0pd")
+}
+speed_scale = 2.3
+
+[node name="Dashduration" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="Dashcooldown" type="Timer" parent="Dashduration"]
+wait_time = 0.88
+one_shot = true
+
+[node name="Walk" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rk5sx")
+}
+
+[node name="Impactframe" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_72xgd")
+}
+
+[node name="HitBoxDelay" type="Timer" parent="."]
+wait_time = 0.166
+one_shot = true
+
+[node name="Seconds" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Dash" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2ikq3")
+}
+
+[node name="Punt" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nrfap")
+}
+speed_scale = 1.2
+
+[node name="Air" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rhfup")
+}
+
+[connection signal="timeout" from="Head/Camera3D/duration" to="Head/Camera3D" method="_on_duration_timeout"]
+[connection signal="animation_finished" from="Head/Hands" to="." method="_on_hands_animation_finished"]
+[connection signal="animation_finished" from="Head/Leg" to="." method="_on_hands_animation_finished"]
+[connection signal="body_entered" from="Head/Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="Head/Hitbox" to="Head/Hitbox" method="_on_body_entered"]
+[connection signal="animation_finished" from="CanvasLayer/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="CanvasLayer/Count" to="." method="_on_count_timeout"]
+[connection signal="animation_finished" from="CanvasLayer/PassiveInsanity" to="." method="_on_passive_insanity_animation_finished"]
+[connection signal="timeout" from="Dashduration" to="." method="_on_dashduration_timeout"]
+[connection signal="timeout" from="Dashduration/Dashcooldown" to="." method="_on_dashcooldown_timeout"]
+[connection signal="timeout" from="HitBoxDelay" to="." method="_on_hit_box_delay_timeout"]
+[connection signal="timeout" from="Seconds" to="." method="_on_seconds_timeout"]

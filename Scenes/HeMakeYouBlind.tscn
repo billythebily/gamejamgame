@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://ddlu0uhgpvyko"]
+
+[ext_resource type="Script" uid="uid://boxb3hvslkgvh" path="res://Scripts/he_make_you_blind.gd" id="1_qofgc"]
+[ext_resource type="Texture2D" uid="uid://de2vxxqaos65h" path="res://Sprites/Guy.png" id="2_qofgc"]
+[ext_resource type="AudioStream" uid="uid://d0dvanf3ysxg7" path="res://SFX/deathscreen.ogg" id="3_i7gfo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7gfo"]
+atlas = ExtResource("2_qofgc")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cplhj"]
+atlas = ExtResource("2_qofgc")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_74xhf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7gfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cplhj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qofgc"]
+size = Vector3(40, 40, 40)
+
+[node name="Guy" type="CharacterBody3D"]
+script = ExtResource("1_qofgc")
+
+[node name="Sprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 3, 0)
+no_depth_test = true
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_74xhf")
+autoplay = "default"
+frame_progress = 0.7023292
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.949056, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -40)
+collision_mask = 4
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_qofgc")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_i7gfo")
+pitch_scale = 0.5
+parameters/looping = true
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

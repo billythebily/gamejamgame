@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://27uf47ny5dqi"]
+
+[ext_resource type="Script" uid="uid://ckp7s7m0asqmt" path="res://Scripts/room_limit.gd" id="1_21bhr"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_21bhr")

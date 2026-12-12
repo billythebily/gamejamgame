@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://coodr83heoorx"]
+
+[ext_resource type="Script" uid="uid://cbfye1wwj131i" path="res://Scripts/divine_strike_spawner.gd" id="1_ml1yg"]
+
+[node name="StrikeSpawn" type="Node3D"]
+script = ExtResource("1_ml1yg")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

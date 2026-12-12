@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://b4oq4xwjklmpf"]
+
+[ext_resource type="Script" uid="uid://c38yvv13ow06x" path="res://Scripts/game.gd" id="1_3dryh"]
+[ext_resource type="PackedScene" uid="uid://c66avr6vuxl0s" path="res://addons/basic_fps_controller/scenes/fps_controller.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://dxgbs2kysk0i3" path="res://Scenes/room1.tscn" id="3_wrm1d"]
+[ext_resource type="AudioStream" uid="uid://ceeipfjh1qwx2" path="res://NotMine/2-13. For the Greater Goob.mp3" id="5_wowpa"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_3dryh")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+layers = 128
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+size = Vector3(20, 1, 18)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, -1)
+size = Vector3(20, 27, 18)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 7, -1)
+size = Vector3(1, 15, 18)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 7, -1)
+size = Vector3(1, 15, 18)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 7, -9.5)
+size = Vector3(19, 15, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 11, 8.5)
+size = Vector3(19, 7, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 7.5, 8.5)
+size = Vector3(8, 14, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, 8.5)
+size = Vector3(7, 14, 1)
+
+[node name="FPSController" parent="." instance=ExtResource("1_ebmjs")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.7218491, 1.3269657, -0.08870423)
+
+[node name="Room" parent="." instance=ExtResource("3_wrm1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5203872, 7.607416)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_wowpa")
+autoplay = true
+parameters/looping = true

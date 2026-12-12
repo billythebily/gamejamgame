@@ -1,0 +1,90 @@
+[gd_scene load_steps=10 format=3 uid="uid://k4ivcw0plpuj"]
+
+[ext_resource type="Script" uid="uid://bdsmxkw4w0g5f" path="res://Scripts/balloon.gd" id="1_lbjx8"]
+[ext_resource type="Texture2D" uid="uid://7tu65ljalyod" path="res://Sprites/Ballonn.png" id="2_i85ml"]
+[ext_resource type="Texture2D" uid="uid://b7kp8kh427nd2" path="res://Sprites/Indicator.png" id="3_hxq3f"]
+[ext_resource type="AudioStream" uid="uid://ds8s8ilwb3lb1" path="res://SFX/fingermove.mp3" id="3_m5ft6"]
+[ext_resource type="AudioStream" uid="uid://ccqah7o0rc1qb" path="res://SFX/pop.ogg" id="4_hxq3f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5ft6"]
+atlas = ExtResource("2_i85ml")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxq3f"]
+atlas = ExtResource("2_i85ml")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pnqyv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5ft6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxq3f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i85ml"]
+radius = 2.0
+
+[node name="Balloon" type="CharacterBody3D"]
+script = ExtResource("1_lbjx8")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_pnqyv")
+frame_progress = 0.83658475
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_i85ml")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_m5ft6")
+autoplay = true
+parameters/looping = true
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="Sprite3D" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(7, 0, 0, 0, -3.059797e-07, -7, 0, 7, -3.059797e-07, 0, 0, -11.107901)
+texture_filter = 2
+texture = ExtResource("3_hxq3f")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(7, 0, 0, 0, -3.059797e-07, -7, 0, 7, -3.059797e-07, 0, 0, -33.52749)
+texture_filter = 2
+texture = ExtResource("3_hxq3f")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(7, 0, 0, 0, -3.059797e-07, -7, 0, 7, -3.059797e-07, 0, 0, -55.99035)
+texture_filter = 2
+texture = ExtResource("3_hxq3f")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(-3.059797e-07, 3.059797e-07, 7, 7, 1.3374798e-14, 3.059797e-07, 0, 7, -3.059797e-07, 0, 0, -11.107901)
+texture_filter = 2
+texture = ExtResource("3_hxq3f")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(-3.059797e-07, 3.059797e-07, 7, 7, 1.3374798e-14, 3.059797e-07, 0, 7, -3.059797e-07, 0, 0, -33.52749)
+texture_filter = 2
+texture = ExtResource("3_hxq3f")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Node3D"]
+transform = Transform3D(-3.059797e-07, 3.059797e-07, 7, 7, 1.3374798e-14, 3.059797e-07, 0, 7, -3.059797e-07, 0, 0, -55.99035)
+texture_filter = 2
+texture = ExtResource("3_hxq3f")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_hxq3f")
+volume_db = 10.0
+autoplay = true
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

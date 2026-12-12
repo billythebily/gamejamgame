@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://67oc77h2lyoe"]
+
+[ext_resource type="Script" uid="uid://dtjw3036h7vdc" path="res://Scripts/roomgen.gd" id="1_0erab"]
+[ext_resource type="PackedScene" uid="uid://bbaf5octk7rw0" path="res://Scenes/EnemyTemplate.tscn" id="2_i3v83"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xs063"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4enq"]
+size = Vector3(21.983765, 9.358276, 16.784302)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3v83"]
+albedo_color = Color(1, 0.7490196, 0, 1)
+
+[node name="Room" type="Node3D"]
+script = ExtResource("1_0erab")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_xs063")
+use_collision = true
+collision_layer = 385
+collision_mask = 385
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.5, 17.5)
+size = Vector3(29, 1, 35)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3, 3.4343262)
+size = Vector3(21, 8, 6.8686523)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 3, 9.615112)
+size = Vector3(12, 8, 8.50708)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.41504, 3, 15.323853)
+size = Vector3(6.169922, 8, 9.0896)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, 16)
+size = Vector3(3, 8, 32)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04876709, 3, 25.5)
+size = Vector3(8.902466, 8, 13)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0291958, 3, 30)
+size = Vector3(15, 8, 10)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.029196, 3, 33.5)
+size = Vector3(23, 8, 3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.029198, 3, 17.5)
+size = Vector3(3, 8, 35)
+
+[node name="Exit" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 35)
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.614563, 4.179138, 7.892151)
+shape = SubResource("BoxShape3D_q4enq")
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("2_i3v83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.786848, 1.6019125, 16.821766)
+
+[node name="CharacterBody3D3" parent="." instance=ExtResource("2_i3v83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21315193, 1.6019125, 5.821766)
+
+[node name="CharacterBody3D2" parent="." instance=ExtResource("2_i3v83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.937874, 1.4263406, 23.178736)
+
+[node name="GuySpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.755, 0.424, 7.822)
+
+[node name="Floor" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 7)
+material_override = SubResource("StandardMaterial3D_i3v83")
+use_collision = true
+collision_layer = 385
+collision_mask = 385
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Floor"]
+size = Vector3(3, 1, 14)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6)
+size = Vector3(12, 1, 12)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 12)
+size = Vector3(12, 1, 12)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 20.5)
+size = Vector3(12, 1, 15)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

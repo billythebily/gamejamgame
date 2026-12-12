@@ -1,0 +1,1231 @@
+[gd_scene load_steps=49 format=3 uid="uid://vsbnlo3et2wl"]
+
+[ext_resource type="Script" uid="uid://byp21hd3sky14" path="res://Scripts/final.gd" id="1_mxshm"]
+[ext_resource type="Texture2D" uid="uid://dkqlyccvj2ma6" path="res://Sprites/Gift.png" id="1_peb4p"]
+[ext_resource type="Texture2D" uid="uid://cv2bifou4neys" path="res://Sprites/realisticexplosion.png" id="3_6k4ua"]
+[ext_resource type="AudioStream" uid="uid://bdjxtl8isawfu" path="res://SFX/ComboBoom.ogg" id="4_7xrfh"]
+[ext_resource type="AudioStream" uid="uid://prebocx28wqp" path="res://SFX/BoomOmegaDistort.mp3" id="5_bws2a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_peb4p"]
+size = Vector3(10, 10, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxshm"]
+atlas = ExtResource("1_peb4p")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6k4ua"]
+atlas = ExtResource("1_peb4p")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7xrfh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxshm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6k4ua")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xrfh"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(0, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bws2a"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(72, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22plq"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(144, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aohln"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(216, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue4bq"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(288, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrldl"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(360, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62xvv"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(0, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hktjh"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(72, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skyh8"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(144, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dam5b"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(216, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg0ah"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(288, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqr2n"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(360, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flsqt"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(0, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkpt5"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(72, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ju06"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(144, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1s3m8"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(216, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yheie"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(288, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8ov0"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(360, 212, 72, 106)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_27ogr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xrfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bws2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22plq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aohln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue4bq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrldl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62xvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hktjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skyh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dam5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fg0ah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqr2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flsqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkpt5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ju06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1s3m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yheie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8ov0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27ogr"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(0, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7ggd"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(72, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djv61"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(144, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0cin"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(216, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7sp8"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(288, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulvlg"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(360, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t30b2"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(0, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn100"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(72, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfvrc"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(144, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_roodg"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(216, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_maysp"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(288, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c3yv"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(360, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25nun"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(0, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag22q"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(72, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcd52"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(144, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pc5s"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(216, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l45b8"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(288, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0burt"]
+atlas = ExtResource("3_6k4ua")
+region = Rect2(360, 212, 72, 106)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6k4ua"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27ogr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7ggd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djv61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0cin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7sp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulvlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t30b2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gn100")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfvrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_roodg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_maysp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c3yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25nun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag22q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcd52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pc5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l45b8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0burt")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7xrfh"]
+random_pitch = 1.4
+streams_count = 1
+stream_0/stream = ExtResource("4_7xrfh")
+
+[node name="Room" type="Node3D"]
+script = ExtResource("1_mxshm")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 6, 0)
+use_collision = true
+collision_layer = 385
+collision_mask = 385
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 15.5)
+size = Vector3(31, 1, 31)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -5.000001, 15.5)
+size = Vector3(1, 24, 31)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -5, 0.5)
+size = Vector3(12, 24, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5.000002, 0.5)
+size = Vector3(13, 24, 1)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50000113, -10, 0.5)
+size = Vector3(32, 14, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -5.000003, 15.5)
+size = Vector3(1, 24, 31)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5000005, -16.500004, 15.5)
+size = Vector3(32, 1, 31)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0731163e-07, -5.000001, 30.5)
+size = Vector3(31, 24, 1)
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.007, 7.444)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)
+shape = SubResource("BoxShape3D_peb4p")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Area3D"]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, -2.193451e-05, 6.198883e-05)
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_7xrfh")
+autoplay = "default"
+frame_progress = 0.24821483
+
+[node name="Explosions" type="Node3D" parent="Area3D"]
+visible = false
+
+[node name="Boom2" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 12, 5, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom9" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 3, 10, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom3" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -9, 10, -1.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom4" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 5, 0, -4.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom5" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0, 5, 5.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom6" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -11, 13, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom7" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -8.484872, 5.473009, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom8" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 9.515128, -1.0876026, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Boom10" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 8, -1, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom11" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -1, 4, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom12" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -13, 4, -1.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom13" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 1, -6, -4.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom14" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -4, -1, 5.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom15" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -15, 7, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom16" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -12.484872, -0.5269909, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom17" type="AnimatedSprite3D" parent="Area3D/Explosions"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 5.515128, -7.0876026, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Explosions2" type="Node3D" parent="Area3D/Explosions"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 3, 4, 3.0000005)
+
+[node name="Boom2" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 12, 5, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom9" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 3, 10, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom3" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -9, 10, -1.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom4" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 5, 0, -4.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom5" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0, 5, 5.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom6" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -11, 13, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom7" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -8.484872, 5.473009, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom8" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 9.515128, -1.0876026, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Boom10" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 8.363636, -0.4545455, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom11" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -0.63636327, 4.545454, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom12" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -12.636364, 4.545454, -1.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom13" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 1.3636365, -5.4545455, -4.9999986)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom14" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -3.6363635, -0.4545455, 5)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom15" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -14.636364, 7.545454, 1.0000019)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom16" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -12.121235, 0.018463135, 1.0000019)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom17" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions2"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 5.8787656, -6.542148, 1.0000019)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Explosions3" type="Node3D" parent="Area3D/Explosions"]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -3.1658077, 10.959295, 10.350285)
+
+[node name="Boom2" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 12, 5, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom9" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 3, 10, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom3" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -9, 10, -1.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom4" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 5, 0, -4.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom5" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0, 5, 5.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom6" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -11, 13, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom7" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -8.484872, 5.473009, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom8" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 9.515128, -1.0876026, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Boom10" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 8.923077, 0.3846159, 11.999996)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom11" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -0.07692313, 5.384616, 11.999996)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom12" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -12.076922, 5.384616, -2.000001)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom13" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 1.9230769, -4.615384, -5)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom14" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -3.0769231, 0.3846159, 5)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom15" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -14.0769205, 8.384615, 1.000001)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom16" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -11.561794, 0.857625, 1.000001)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom17" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions3"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 6.438205, -5.702987, 1.000001)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Explosions4" type="Node3D" parent="Area3D/Explosions"]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 1.8341923, 1.8060703, 10.350285)
+
+[node name="Boom2" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 12, 5, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom9" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 3, 10, 12)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom3" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -9, 10, -1.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom4" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 5, 0, -4.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom5" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0, 5, 5.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom6" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -11, 13, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom7" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -8.484872, 5.473009, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom8" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 9.515128, -1.0876026, 1.0000005)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Boom10" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 9.500002, 1.25, 12.000002)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom11" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0.5000005, 6.25, 12.000002)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.3
+
+[node name="Boom12" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -11.5, 6.25, -1.999999)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="Boom13" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 2.5, -3.75, -4.9999995)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.22
+
+[node name="Boom14" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -2.5, 1.25, 5)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.4
+
+[node name="Boom15" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -13.5, 9.25, 1.0000019)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="Boom16" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -10.984872, 1.7230093, 1.0000019)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.7
+
+[node name="Boom17" type="AnimatedSprite3D" parent="Area3D/Explosions/Explosions4"]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 7.015128, -4.8376026, 1.0000019)
+texture_filter = 0
+render_priority = 10
+sprite_frames = SubResource("SpriteFrames_27ogr")
+autoplay = "default"
+frame = 17
+frame_progress = 1.0
+speed_scale = 1.2
+
+[node name="Boom" type="AnimatedSprite3D" parent="Area3D"]
+transform = Transform3D(17, 0, 0, 0, 17, 0, 0, 0, 17, 0, 0, 0)
+texture_filter = 2
+render_priority = 100
+sprite_frames = SubResource("SpriteFrames_6k4ua")
+frame = 17
+frame_progress = 1.0
+
+[node name="Table" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Table"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 5.682481e-07, 2.803711, 0.5)
+size = Vector3(4, 0.3, 7)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Table"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Table"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Table"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Table"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="Table2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 18)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Table2"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 5.682481e-07, 2.803711, 0.5)
+size = Vector3(4, 0.3, 7)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Table2"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Table2"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Table2"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Table2"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="Table3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 18)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Table3"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 5.682481e-07, 2.803711, 0.5)
+size = Vector3(4, 0.3, 7)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Table3"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Table3"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Table3"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Table3"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="Table4" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0, 12.350527)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Table4"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 5.682481e-07, 2.803711, 0.5)
+size = Vector3(4, 0.3, 7)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Table4"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Table4"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Table4"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Table4"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="Table5" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 11)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Table5"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 5.682481e-07, 2.803711, 0.5)
+size = Vector3(4, 0.3, 7)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Table5"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Table5"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, -1)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Table5"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 3.0000005, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Table5"]
+transform = Transform3D(4.371139e-08, 0, 1, -8.742277e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, -2.9999995, 0.95371103, 2)
+size = Vector3(0.3, 4, 0.3)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_7xrfh")
+pitch_scale = 2.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="AudioStreamPlayer6" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="AudioStreamPlayer7" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="AudioStreamPlayer8" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_7xrfh")
+
+[node name="Bigboom" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_bws2a")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom2" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom9" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom3" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom4" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom5" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom6" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom7" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom8" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom10" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom11" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom12" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom13" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom14" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom15" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom16" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Boom17" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom2" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom9" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom3" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom4" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom5" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom6" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom7" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom8" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom10" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom11" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom12" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom13" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom14" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom15" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom16" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions2/Boom17" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom2" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom9" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom3" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom4" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom5" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom6" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom7" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom8" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom10" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom11" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom12" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom13" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom14" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom15" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom16" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions3/Boom17" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom2" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom9" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom3" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom4" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom5" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom6" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom7" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom8" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom10" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom11" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom12" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom13" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom14" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom15" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom16" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Explosions/Explosions4/Boom17" to="." method="_on_boom_animation_finished"]
+[connection signal="animation_finished" from="Area3D/Boom" to="." method="_on_boom_animation_finished"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

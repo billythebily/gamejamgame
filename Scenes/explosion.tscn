@@ -1,0 +1,145 @@
+[gd_scene load_steps=21 format=3 uid="uid://bemruxcbsd2yc"]
+
+[ext_resource type="Texture2D" uid="uid://cv2bifou4neys" path="res://Sprites/realisticexplosion.png" id="1_aayv4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjg48"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(0, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dn6v"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(72, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ij0pd"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(144, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk22c"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(216, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtx23"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(288, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2jjf"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(360, 0, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kyde"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(0, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvql0"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(72, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2kvi"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(144, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36mqh"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(216, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5uxm"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(288, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygn3y"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(360, 106, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bi4cd"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(0, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qeqp4"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(72, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tgtr"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(144, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee3ac"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(216, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyq5t"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(288, 212, 72, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gxj8"]
+atlas = ExtResource("1_aayv4")
+region = Rect2(360, 212, 72, 106)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a801j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjg48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8dn6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ij0pd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk22c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtx23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2jjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kyde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvql0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2kvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36mqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5uxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygn3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bi4cd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeqp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tgtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee3ac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyq5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gxj8")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Explosion" type="CanvasLayer"]
+
+[node name="Explosion" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(626, 307)
+scale = Vector2(24, 24)
+sprite_frames = SubResource("SpriteFrames_a801j")

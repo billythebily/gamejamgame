@@ -1,0 +1,93 @@
+[gd_scene load_steps=5 format=3 uid="uid://dxgbs2kysk0i3"]
+
+[ext_resource type="PackedScene" uid="uid://bbaf5octk7rw0" path="res://Scenes/EnemyTemplate.tscn" id="1_2nqm4"]
+[ext_resource type="Script" uid="uid://dtjw3036h7vdc" path="res://Scripts/roomgen.gd" id="1_gxaye"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gxaye"]
+albedo_color = Color(0.7607843, 0.65882355, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gxaye"]
+size = Vector3(21.983765, 9.358276, 16.784302)
+
+[node name="Room" type="Node3D"]
+script = ExtResource("1_gxaye")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_gxaye")
+use_collision = true
+collision_layer = 385
+collision_mask = 385
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 11.5)
+size = Vector3(3, 1, 23)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -0.5, 36)
+size = Vector3(24, 1, 26)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 6.5, 36)
+size = Vector3(24, 1, 26)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3, 22.5)
+size = Vector3(19, 8, 1)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3, 35.5)
+size = Vector3(3, 8, 27)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 36)
+size = Vector3(1, 8, 26)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3, 48.5)
+size = Vector3(18, 8, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, 35.560913)
+size = Vector3(12, 8, 8.023193)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 3, 38.049316)
+size = Vector3(6, 8, 13)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 11.5)
+size = Vector3(3, 1, 23)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.0002017, 11.5)
+size = Vector3(1, 8, 23)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.0002017, 11.5)
+size = Vector3(1, 8, 23)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_2nqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.107481, 2.9388342, 41.58155)
+
+[node name="CharacterBody3D6" parent="." instance=ExtResource("1_2nqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.107481, 2.9388342, 26.945942)
+
+[node name="CharacterBody3D2" parent="." instance=ExtResource("1_2nqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.185413, 2.9388342, 47.79698)
+
+[node name="CharacterBody3D4" parent="." instance=ExtResource("1_2nqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9294505, 2.9388342, 23.798521)
+
+[node name="Exit" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 49)
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.614563, 4.179138, 7.892151)
+shape = SubResource("BoxShape3D_gxaye")
+
+[node name="GuySpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.677, 0.2, 46.329)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

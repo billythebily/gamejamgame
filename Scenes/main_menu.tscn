@@ -1,0 +1,350 @@
+[gd_scene load_steps=26 format=3 uid="uid://dv1d0y03g3jd3"]
+
+[ext_resource type="Shader" uid="uid://rksmgtf4skon" path="res://Shaders/TextWiggle.gdshader" id="1_28flt"]
+[ext_resource type="Script" uid="uid://ceg8am0mgxn3" path="res://Scripts/main_menu.gd" id="1_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://bm67kgew4npjm" path="res://Sprites/Intro.png" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://bx5qcejnbd7gg" path="res://Sprites/Circle.png" id="3_n45e2"]
+[ext_resource type="Texture2D" uid="uid://de2vxxqaos65h" path="res://Sprites/Guy.png" id="3_opfnp"]
+[ext_resource type="Texture2D" uid="uid://m8yg32qkq746" path="res://Sprites/Virus.png" id="4_opfnp"]
+[ext_resource type="Texture2D" uid="uid://7tu65ljalyod" path="res://Sprites/Ballonn.png" id="5_cp0ys"]
+[ext_resource type="FontFile" uid="uid://2jj1qq51hg88" path="res://Fonts/m6x11.otf" id="8_yhxw7"]
+[ext_resource type="AudioStream" uid="uid://cdavqwhy4yeuo" path="res://SFX/epik musikal.ogg" id="9_trj04"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_48xlc"]
+shader = ExtResource("1_28flt")
+shader_parameter/jiggle = 2.0
+shader_parameter/speed = 12.0
+
+[sub_resource type="Animation" id="Animation_ov476"]
+resource_name = "GO"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2vnvq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2vnvq"]
+_data = {
+&"GO": SubResource("Animation_ov476"),
+&"RESET": SubResource("Animation_2vnvq")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp0ys"]
+atlas = ExtResource("3_opfnp")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trj04"]
+atlas = ExtResource("3_opfnp")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_16hvj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp0ys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trj04")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhxw7"]
+atlas = ExtResource("3_n45e2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trj04"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhxw7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16hvj"]
+atlas = ExtResource("4_opfnp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr1f0"]
+atlas = ExtResource("4_opfnp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1dhk"]
+atlas = ExtResource("4_opfnp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5egv6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16hvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr1f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1dhk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtepg"]
+atlas = ExtResource("5_cp0ys")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dnnj"]
+atlas = ExtResource("5_cp0ys")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3bi6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtepg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8dnnj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cp0ys")
+
+[node name="Button" type="Button" parent="."]
+material = SubResource("ShaderMaterial_48xlc")
+layout_direction = 1
+layout_mode = 0
+offset_left = 131.0
+offset_top = 113.0
+offset_right = 361.0
+offset_bottom = 207.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 30
+text = "Pleh"
+
+[node name="enemis" type="Button" parent="."]
+material = SubResource("ShaderMaterial_48xlc")
+layout_direction = 1
+layout_mode = 0
+offset_left = 131.0
+offset_top = 244.0
+offset_right = 361.0
+offset_bottom = 338.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 30
+text = "enemies"
+
+[node name="control" type="Button" parent="."]
+material = SubResource("ShaderMaterial_48xlc")
+layout_direction = 1
+layout_mode = 0
+offset_left = 131.0
+offset_top = 394.0
+offset_right = 361.0
+offset_bottom = 488.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 30
+text = "controls
+"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -36.0
+offset_top = -33.0
+offset_right = 1180.0
+offset_bottom = 676.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Light" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2vnvq")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(581, 318)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("2_48xlc")
+
+[node name="Enemies" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Obelisk" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(480, 282)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_16hvj")
+autoplay = "default"
+
+[node name="DivineStrike" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(797, 118)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_trj04")
+autoplay = "default"
+
+[node name="Virus" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(138, 161)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_5egv6")
+autoplay = "default"
+frame_progress = 0.14902069
+
+[node name="Balloon" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(957, 470)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_m3bi6")
+frame_progress = 0.23221056
+
+[node name="Label" type="Label" parent="Enemies"]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 493.0
+offset_right = 669.0
+offset_bottom = 519.25
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("8_yhxw7")
+theme_override_font_sizes/font_size = 30
+text = "look away from them quickly"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Enemies"]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 244.0
+offset_right = 1000.0
+offset_bottom = 270.25
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("8_yhxw7")
+theme_override_font_sizes/font_size = 30
+text = "will target an area and explode it
+explosion takes away 2 seconds"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Enemies"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 279.0
+offset_right = 283.0
+offset_bottom = 334.5
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("8_yhxw7")
+theme_override_font_sizes/font_size = 30
+text = "slowly chases player,
+ just dont touch them (its not fun)"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Enemies"]
+layout_mode = 0
+offset_left = 694.0
+offset_top = 592.0
+offset_right = 1197.0
+offset_bottom = 618.25
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("8_yhxw7")
+theme_override_font_sizes/font_size = 30
+text = "dont get hit being
+ hit takes away 1 second"
+horizontal_alignment = 1
+
+[node name="okee" type="Button" parent="Enemies"]
+material = SubResource("ShaderMaterial_48xlc")
+layout_direction = 1
+layout_mode = 0
+offset_left = 383.0
+offset_top = 536.0
+offset_right = 613.0
+offset_bottom = 630.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 30
+text = "okee
+"
+
+[node name="Controls" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 19.0
+offset_right = 1111.0
+offset_bottom = 162.25
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("8_yhxw7")
+theme_override_font_sizes/font_size = 30
+text = "Click to Punch,
+Shift to Dash
+Dont let the timer reach zero,
+(timer refills from kills)
+New events will happen every 10 rooms
+(look into the bottom left corner to see what is added)"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_trj04")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="enemis" to="." method="_on_enemis_pressed"]
+[connection signal="pressed" from="control" to="." method="_on_control_pressed"]
+[connection signal="animation_finished" from="Light" to="." method="_on_light_animation_finished"]
+[connection signal="pressed" from="Enemies/okee" to="." method="_on_okee_pressed"]
